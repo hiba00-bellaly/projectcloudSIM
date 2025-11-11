@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IoT CloudSim Dashboard</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;margin-top:50px;">
+<h1>Welcome to IoT CloudSim Simulation</h1>
+<p>Click below to run your simulation:</p>
+<button onclick="runSim()">Run Simulation</button>
+<pre id="output"></pre>
+
+<script>
+        async function runSim() {
+            document.getElementById("output").textContent = "Running simulation...";
+            const res = await fetch("/run-simulation");
+            const data = await res.json();
+            document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
